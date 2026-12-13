@@ -1,0 +1,172 @@
+{
+  "name": "PlaneControls",
+  "maps": [
+    {
+      "name": "Plane",
+      "id": "544abc06-7457-4a56-a848-000000000001",
+      "actions": [
+        {
+          "name": "Pitch",
+          "type": "Value",
+          "id": "544abc06-7457-4a56-a848-000000000003",
+          "expectedControlType": "Axis",
+          "initialStateCheck": true,
+          "processors": ""
+        },
+        {
+          "name": "Roll",
+          "type": "Value",
+          "id": "544abc06-7457-4a56-a848-000000000008",
+          "expectedControlType": "Axis",
+          "initialStateCheck": true
+        },
+        {
+          "name": "Yaw",
+          "type": "Value",
+          "id": "544abc06-7457-4a56-a848-00000000000d",
+          "expectedControlType": "Axis",
+          "initialStateCheck": true
+        },
+        {
+          "name": "Throttle",
+          "type": "Value",
+          "id": "544abc06-7457-4a56-a848-000000000012",
+          "expectedControlType": "Axis",
+          "initialStateCheck": true
+        }
+      ],
+      "bindings": [
+        {
+          "name": "Keyboard",
+          "id": "544abc06-7457-4a56-a848-000000000004",
+          "path": "1DAxis",
+          "action": "Pitch",
+          "isComposite": true,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "negative",
+          "id": "544abc06-7457-4a56-a848-000000000005",
+          "path": "<Keyboard>/w",
+          "action": "Pitch",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "positive",
+          "id": "544abc06-7457-4a56-a848-000000000006",
+          "path": "<Keyboard>/s",
+          "action": "Pitch",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "",
+          "id": "544abc06-7457-4a56-a848-000000000007",
+          "path": "<Gamepad>/leftStick/y",
+          "action": "Pitch",
+          "isComposite": false,
+          "isPartOfComposite": false,
+          "processors": "invert"
+        },
+        {
+          "name": "Keyboard",
+          "id": "544abc06-7457-4a56-a848-000000000009",
+          "path": "1DAxis",
+          "action": "Roll",
+          "isComposite": true,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "negative",
+          "id": "544abc06-7457-4a56-a848-00000000000a",
+          "path": "<Keyboard>/a",
+          "action": "Roll",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "positive",
+          "id": "544abc06-7457-4a56-a848-00000000000b",
+          "path": "<Keyboard>/d",
+          "action": "Roll",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "",
+          "id": "544abc06-7457-4a56-a848-00000000000c",
+          "path": "<Gamepad>/leftStick/x",
+          "action": "Roll",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Keyboard",
+          "id": "544abc06-7457-4a56-a848-00000000000e",
+          "path": "1DAxis",
+          "action": "Yaw",
+          "isComposite": true,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "negative",
+          "id": "544abc06-7457-4a56-a848-00000000000f",
+          "path": "<Keyboard>/q",
+          "action": "Yaw",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "positive",
+          "id": "544abc06-7457-4a56-a848-000000000010",
+          "path": "<Keyboard>/e",
+          "action": "Yaw",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "",
+          "id": "544abc06-7457-4a56-a848-000000000011",
+          "path": "<Gamepad>/rightStick/x",
+          "action": "Yaw",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Keyboard",
+          "id": "544abc06-7457-4a56-a848-000000000013",
+          "path": "1DAxis",
+          "action": "Throttle",
+          "isComposite": true,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "negative",
+          "id": "544abc06-7457-4a56-a848-000000000014",
+          "path": "<Keyboard>/leftCtrl",
+          "action": "Throttle",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "positive",
+          "id": "544abc06-7457-4a56-a848-000000000015",
+          "path": "<Keyboard>/leftShift",
+          "action": "Throttle",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "",
+          "id": "544abc06-7457-4a56-a848-000000000016",
+          "path": "<Gamepad>/rightStick/y",
+          "action": "Throttle",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
+    }
+  ],
+  "controlSchemes": []
+}

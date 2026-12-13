@@ -1,0 +1,13 @@
+* text=auto
+*.cs text
+*.json text
+*.meta text
+*.unity text
+*.prefab text
+*.asmdef text
+*.inputactions text
+*.png binary
+*.jpg binary
+*.fbx binary
+*.blend binary
+*.wav binary

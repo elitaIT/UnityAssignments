@@ -1,0 +1,26 @@
+﻿ЧЕТЫРЕ ОТДЕЛЬНЫХ ПРОЕКТА UNITY
+
+Открывайте нужную папку целиком в Unity Hub: Add → Add project from disk.
+Версия редактора: Unity 6000.3.24f1.
+Затем откройте нужную сцену в окне Project и нажмите Play.
+
+01-CannonTargets — Пушка и мишени
+Сцена: Assets/Scenes/01-CannonTargets.unity
+Управление: WASD, Q/E, пробел; стрелки и +/- регулируют наклон и скорость.
+ТЗ: https://buildin.ai/share/e7dce1b5-1284-404a-b5ca-c8f124e2c2d2
+
+02-DroneGateCourse — Дрон сквозь рамки
+Сцена: Assets/Scenes/DroneGateCourse.unity
+Управление: WASD, Q/E, пробел и левый Ctrl; Tab — стабилизация, R — сброс.
+ТЗ: https://buildin.ai/share/1216901e-1cfb-4e29-95b9-1dd8fe6e2bc5
+
+03-Plane — Самолёт «Кукурузник»
+Сцена: Assets/Scenes/Kukuruznik.unity
+ТЗ: https://buildin.ai/share/e1edf839-bd01-4b4d-a486-48fb476abdf4
+
+04-Kart — Картинг
+Сцена: Assets/KartLab.unity
+Управление: W — газ, S — тормоз, A/D — руль, пробел — ручник, R — сброс, F1 — настройки.
+ТЗ: https://buildin.ai/share/b4df7d13-3917-4ca0-9ab9-71fb0ea3c3d6
+
+Пятый проект не создавался. Исходный UnityPracticum остаётся отдельным проектом.
