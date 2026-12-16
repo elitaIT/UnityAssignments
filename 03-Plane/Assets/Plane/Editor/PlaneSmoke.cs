@@ -106,7 +106,9 @@ public static class PlaneSmoke
             surf.Coefficients(30f,out float liftStalled,out float dragStalled);
             Need(liftStalled<liftPeak && dragStalled>dragPeak,"Wrong post-stall coefficients");
         }
-        Need(b.GetComponentsInChildren<Collider>().Length==4,"Fuselage and three wheels should have colliders");
+        var colliders = b.GetComponentsInChildren<Collider>();
+        Need(colliders.Length==8 && colliders.Count(c=>c.name.EndsWith("fabric wing") && c is BoxCollider)==4,
+            "Expected four physical wing boxes plus fuselage and three wheels");
 
         Keys(Key.LeftShift);
         var map=AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/Plane/PlaneControls.inputactions").FindActionMap("Plane");
@@ -145,6 +147,30 @@ public static class PlaneSmoke
         Keys(Key.E); yield return .35f;
         Need(b.angularVelocity.y>.018f,"Rudder did not yaw right");
         Keys(); yield return .10f;
+
+        // A held key must still turn after the initial rudder impulse.
+        b.position = new Vector3(0, 130, 120);
+        b.rotation = Quaternion.identity;
+        b.linearVelocity = Vector3.forward * 32f;
+        b.angularVelocity = Vector3.zero;
+        Keys(Key.E);
+        yield return 1f;
+        float heading1 = b.rotation.eulerAngles.y;
+        yield return 2f;
+        float rightChange = Mathf.DeltaAngle(heading1,b.rotation.eulerAngles.y);
+        Need(rightChange > 5f,"Holding E stopped turning: "+rightChange);
+        b.position = new Vector3(0, 130, 120);
+        b.rotation = Quaternion.identity;
+        b.linearVelocity = Vector3.forward * 32f;
+        b.angularVelocity = Vector3.zero;
+        Keys(Key.Q);
+        yield return 1f;
+        heading1 = b.rotation.eulerAngles.y;
+        yield return 2f;
+        float leftChange = Mathf.DeltaAngle(heading1,b.rotation.eulerAngles.y);
+        Need(leftChange < -5f,"Holding Q stopped turning: "+leftChange);
+        Debug.Log($"PLANE_SUSTAINED_YAW E={rightChange:0.00}, Q={leftChange:0.00} degrees after initial second");
+        Keys();
 
         // Separate, repeatable high-altitude stall demo to leave room for recovery.
         Keys(Key.LeftCtrl); yield return 2.0f;

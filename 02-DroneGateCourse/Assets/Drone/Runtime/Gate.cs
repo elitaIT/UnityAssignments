@@ -46,9 +46,17 @@ namespace SimulationCourse
             lastContactFixedTick = int.MinValue;
         }
 
+        // Score one pass per vehicle using the original root box. The two visual
+        // landing rails are physical colliders and still register bar contact.
+        private bool IsScoringCollider(Collider other)
+        {
+            Rigidbody vehicle = other.attachedRigidbody;
+            return course != null && course.IsVehicle(vehicle) && other.transform == vehicle.transform;
+        }
+
         private void OnTriggerEnter(Collider other)
         {
-            if (course == null || !course.IsVehicle(other.attachedRigidbody)) return;
+            if (!IsScoringCollider(other)) return;
             var vehicle = other.attachedRigidbody;
             enteredFromFront = transform.InverseTransformPoint(vehicle.position).z < 0f;
             struck = lastContactFixedTick == FixedTick;
@@ -56,7 +64,7 @@ namespace SimulationCourse
 
         private void OnTriggerExit(Collider other)
         {
-            if (course == null || !course.IsVehicle(other.attachedRigidbody)) return;
+            if (!IsScoringCollider(other)) return;
             var vehicle = other.attachedRigidbody;
             var collider = other as BoxCollider;
             Vector3 localCenter = transform.InverseTransformPoint(other.bounds.center);

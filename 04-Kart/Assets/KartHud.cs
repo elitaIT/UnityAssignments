@@ -23,13 +23,39 @@ public sealed class KartHud : MonoBehaviour
         Rect r=new Rect(30,25,389,28);
         GUI.Label(r,"04  /  KARTING LAB",title); r.y+=39;
         GUI.Label(r,$"{kart.Speed:F2} m/s   |   {kart.Speed*3.6f:F1} km/h",line);r.y+=27;
-        GUI.Label(r,$"{kart.Engine.Rpm:F0} RPM    |    {kart.Engine.Torque:F1} N·m",line);r.y+=27;
+        GUI.Label(r,$"{kart.Engine.Rpm:F0} RPM    |    {kart.DisplayTorque:F1} N·m",line);r.y+=27;
         GUI.Label(r,$"Rear longitudinal   {kart.RearLongitudinal:+0;-0;0} N",line);r.y+=27;
         GUI.Label(r,$"Front lateral            {kart.FrontLateral:+0;-0;0} N",line);r.y+=27;
         var s=kart.LateralSpeeds;
         GUI.Label(r,$"Lateral slip (m/s): FL {s[0]:+0.0;-0.0;0}  FR {s[1]:+0.0;-0.0;0}",muted);r.y+=21;
         GUI.Label(r,$"                         RL {s[2]:+0.0;-0.0;0}  RR {s[3]:+0.0;-0.0;0}",muted);r.y+=24;
         GUI.Label(r,kart.Handbrake?"HANDBRAKE  /  rear grip reduced":"WASD / Stick  •  Space / A (pad)  •  R reset  •  F1",kart.Handbrake?tag:muted);
+        GUI.Label(new Rect(30,283,390,24),"F2  /  Change lesson     Current: " + kart.Lesson,muted);
+        if(kart.Lesson!=KartLesson.Final)
+        {
+            Panel(new Rect(16,310,410,kart.Lesson==KartLesson.SuspensionAero?167:83));
+            Rect lab=new Rect(30,317,389,24);
+            if(kart.Lesson==KartLesson.Chassis)
+            {
+                GUI.Label(lab,"Static tire loads: steering moves, engine disabled",line); lab.y+=23;
+                GUI.Label(lab,$"FL {kart.StaticLoad(0):F0} N  FR {kart.StaticLoad(1):F0} N   RL {kart.StaticLoad(2):F0} N  RR {kart.StaticLoad(3):F0} N",muted);
+            }
+            else if(kart.Lesson==KartLesson.Tires || kart.Lesson==KartLesson.Engine)
+            {
+                GUI.Label(lab,kart.Lesson==KartLesson.Tires?"Constant torque + tire friction circle":"Torque curve + flywheel + RPM limiter",line);lab.y+=23;
+                GUI.Label(lab,"W gas  /  S brake  /  A-D steering  /  no handbrake in this lesson",muted);
+            }
+            else
+            {
+                var a=kart.aero; var sLab=kart.suspension;
+                GUI.Label(lab,"Suspension and aerodynamic load",line);lab.y+=23;
+                GUI.Label(lab,$"Spring compression cm: FL {sLab.Compression(0)*100:F1}  FR {sLab.Compression(1)*100:F1}  RL {sLab.Compression(2)*100:F1}  RR {sLab.Compression(3)*100:F1}",muted);lab.y+=22;
+                GUI.Label(lab,$"Drag {a.Drag:F0} N  |  Wing {a.Wing:F0} N  |  Ground {a.GroundEffect:F0} N",muted);lab.y+=22;
+                GUI.Label(lab,$"Clearance {a.RideHeight:F2} m  |  Wing {a.wingAngleDeg:F0} deg  |  Drag area {a.frontalArea:F1} m2",muted);lab.y+=22;
+                GUI.Label(lab,$"F3 Anti-roll {(kart.AntiRoll?"ON":"OFF")}  /  F4 Ground effect {(kart.GroundEffectEnabled?"ON":"OFF")}",muted);lab.y+=21;
+                GUI.Label(lab,"F5 Wing angle  /  F6 Drag area  /  Yellow bump ahead",muted);
+            }
+        }
         if(kart.SettingsVisible)
         {
             GUILayout.BeginArea(new Rect(440,16,300,370),GUI.skin.box);

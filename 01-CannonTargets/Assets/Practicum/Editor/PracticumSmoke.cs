@@ -69,7 +69,16 @@ public static class PracticumSmoke
             }
             if(shotIndex==Cases.Length) {
                 Debug.Log($"PRACTICUM SCENE {sceneIndex+1} WORST ERROR {maxError:F3}");
-                SessionState.SetBool(Active,false); Debug.Log("ASSIGNMENT_01_PLAYMODE_PASS"); EditorApplication.Exit(0); return;
+                if(sceneIndex==0) {
+                    Debug.Log("ASSIGNMENT_01_PLAYMODE_PASS");
+                    sceneIndex=1; shotIndex=0; maxError=0; initialised=false; transitionTime=0;
+                    SceneManager.LoadScene("02-Ballistics");
+                } else {
+                    SessionState.SetBool(Active,false);
+                    Debug.Log("BALLISTICS_LESSON_PLAYMODE_PASS");
+                    EditorApplication.Exit(0);
+                }
+                return;
             }
             var config=Cases[shotIndex];
             typeof(CannonController).GetField("nextMass",Flags).SetValue(cannon,config.x);
@@ -78,12 +87,20 @@ public static class PracticumSmoke
                 cannon.SetFlightControls(25f+shotIndex*6f,12f+shotIndex);
                 Need(Find<TrajectoryRenderer>().Wind.sqrMagnitude>0,"No wind in first scene");
             }
+            if(sceneIndex==1) {
+                cannon.SetLessonAirResistance(true);
+                var withAir=cannon.PredictNextShot();
+                cannon.SetLessonAirResistance(false);
+                var vacuum=cannon.PredictNextShot();
+                Need(Vector3.Distance(withAir,vacuum)>.01f,"Vacuum toggle does not change the preview");
+                cannon.SetLessonAirResistance(shotIndex!=0);
+            }
             var endpoint=cannon.PredictNextShot();
             var sphere=cannon.Fire();
             Need(sphere.GetComponent<Rigidbody>().useGravity,"No active projectile body");
             Need(Mathf.Approximately(sphere.Mass,config.x)&&Mathf.Approximately(sphere.Radius,config.y),"Mass/radius drift");
             Need(Find<LineRenderer>().positionCount>4,"Preview is missing");
-            Need(cannon.transform.Find("Muzzle").GetComponentInChildren<ParticleSystem>().isPlaying,"Missing visual effect");
+            if(sceneIndex==0) Need(cannon.transform.Find("Muzzle").GetComponentInChildren<ParticleSystem>().isPlaying,"Missing visual effect");
             firedAt=now; waiting=true;
             int currentScene=sceneIndex, currentShot=shotIndex;
             sphere.Impacted+=actual=>{

@@ -1,0 +1,12 @@
+newmtl Palette0
+Kd 0.2423 0.2961 0.3095
+Ka 0 0 0
+Ks 0 0 0
+newmtl Palette1
+Kd 0.7529 0.1046 0.0343
+Ka 0 0 0
+Ks 0 0 0
+newmtl Palette2
+Kd 0.855 0.7835 0.624
+Ka 0 0 0
+Ks 0 0 0

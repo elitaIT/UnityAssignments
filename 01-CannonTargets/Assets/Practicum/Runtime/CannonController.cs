@@ -84,11 +84,16 @@ public sealed class CannonController : MonoBehaviour
     {
         var sphere = Instantiate(projectile, muzzle.position, muzzle.rotation);
         sphere.SetPhysicalParams(nextMass, nextRadius);
-        sphere.Launch(muzzle.forward * speed, trajectory.Wind);
+        sphere.Launch(muzzle.forward * speed, trajectory.Wind, trajectory.AirResistance);
         shotCount++;
         GetComponent<ArcadeShotFx>()?.Play();
         SelectNext();
         return sphere;
+    }
+
+    public void SetLessonAirResistance(bool enabled)
+    {
+        if (!randomize) trajectory.AirResistance = enabled;
     }
 
     public Vector3 PredictNextShot() => trajectory.Draw(muzzle.position, muzzle.forward * speed, nextMass, nextRadius);
@@ -96,7 +101,7 @@ public sealed class CannonController : MonoBehaviour
 
     void OnGUI()
     {
-        var area = new Rect(18, 18, 310, randomize ? 146 : 132);
+        var area = new Rect(18, 18, 310, randomize ? 146 : 210);
         GUI.Box(area, GUIContent.none);
         GUILayout.BeginArea(new Rect(30, 23, 286, area.height - 6));
         GUILayout.Label(randomize ? "01  /  ПУШКА И МИШЕНИ" : "02  /  БАЛЛИСТИКА");
@@ -109,8 +114,11 @@ public sealed class CannonController : MonoBehaviour
         }
         else
         {
+            GUILayout.Label($"Масса: {nextMass:F2} кг");
             nextMass = GUILayout.HorizontalSlider(nextMass, 0.6f, 2f);
+            GUILayout.Label($"Радиус: {nextRadius:F2} м");
             nextRadius = GUILayout.HorizontalSlider(nextRadius, 0.18f, 0.48f);
+            SetLessonAirResistance(GUILayout.Toggle(trajectory.AirResistance, "Сопротивление воздуха (выкл. — вакуум)"));
         }
         GUILayout.EndArea();
     }

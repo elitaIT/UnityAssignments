@@ -8,5 +8,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/DroneGateCourse.unity
     guid: 5579f2ca089265b4c8cf4d5b2b188f49
+  - enabled: 1
+    path: Assets/Scenes/DroneManual.unity
+    guid: 725e091b131dcb24b9409daf7ed44e4c
+  - enabled: 1
+    path: Assets/Scenes/DroneAutoLevel.unity
+    guid: ddae95320c37db742919fe9e475b4f64
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/KartLab.unity
     guid: 7cb4197ff8176f2498f874613b6c4b7b
+  - enabled: 1
+    path: Assets/KartSuspensionLesson.unity
+    guid: e0a93e08878c4d2ab30f7cc33a5c422c
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

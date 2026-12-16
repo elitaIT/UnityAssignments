@@ -14,7 +14,7 @@ public static class DroneSmoke
 {
     private const string ActiveKey = "Practicum.DroneSmoke.Active";
     private const string IndexKey = "Practicum.DroneSmoke.Index";
-    private static readonly string[] Scenes = { "DroneGateCourse" };
+    private static readonly string[] Scenes = { "DroneManual", "DroneAutoLevel", "DroneGateCourse" };
     private static Keyboard keyboard;
     private static IEnumerator<float> steps;
     private static float continueAt;
@@ -89,7 +89,7 @@ public static class DroneSmoke
             Time.timeScale = 1.6f;
             Application.targetFrameRate = 100;
             var body = GameObject.Find("Drone").GetComponent<Rigidbody>();
-            steps = SceneManager.GetActiveScene().name == "DroneGateCourse" ? Course(body) : Flight(body);
+            steps = FullScene(body);
             continueAt = Time.time + 0.15f;
             wallDeadline = EditorApplication.timeSinceStartup + 48;
             expectedPhysicsSteps = 0;
@@ -152,12 +152,36 @@ public static class DroneSmoke
 
     private static float Tilt(Rigidbody rb) => Vector3.Angle(rb.rotation * Vector3.up, Vector3.up);
 
+    private static IEnumerator<float> FullScene(Rigidbody rb)
+    {
+        var steps = SceneManager.GetActiveScene().name == "DroneGateCourse" ? Course(rb) : Flight(rb);
+        while (steps.MoveNext()) yield return steps.Current;
+
+        var boxes = rb.GetComponentsInChildren<BoxCollider>();
+        Assert(boxes.Length == 3 && boxes.Count(box => box.transform == rb.transform) == 1,
+            "Expected a body box and 2 landing rails");
+        var rails = boxes.Where(box => box.transform != rb.transform).ToArray();
+        Assert(rails.All(box => box.attachedRigidbody == rb && !box.isTrigger &&
+            Mathf.Abs(box.transform.localPosition.y - box.size.y * 0.5f + .3231f) < .001f),
+            "Landing rail collider placement or attachment incorrect");
+        Assert(Physics.Raycast(new Vector3(.85f,5f,0), Vector3.down, out var ground, 12f,
+            ~0, QueryTriggerInteraction.Ignore), "Landing test: no ground surface");
+        Pose(rb, new Vector3(0, ground.point.y + .63f, 0), Vector3.zero);
+        Keys(Key.LeftCtrl); yield return .72f;
+        float clearance = rb.position.y - ground.point.y;
+        Assert(Mathf.Abs(clearance - .3231f) < .035f && Tilt(rb) < 4f && Mathf.Abs(rb.linearVelocity.y) < .35f,
+            "Landing did not settle on feet: clearance=" + clearance + " tilt=" + Tilt(rb) + " vy=" + rb.linearVelocity.y);
+        Keys(Key.Space); yield return .27f;
+        Assert(rb.position.y - ground.point.y > .39f && rb.linearVelocity.y > .75f, "Takeoff after landing failed");
+        Keys();
+        Debug.Log("DRONE_LANDING_FEET_PASS clearance=" + clearance);
+    }
+
     private static IEnumerator<float> Flight(Rigidbody rb)
     {
         bool stable = rb.TryGetComponent<DroneAutoLevel>(out _);
         Assert(stable == (SceneManager.GetActiveScene().name == "DroneAutoLevel"), "Wrong component set");
         Assert(UnityEngine.Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None).Length == 1, "Expected one rigidbody");
-        Assert(rb.GetComponentsInChildren<Collider>().Length == 1, "Expected one drone box collider");
         Assert(rb.mass == 1f && rb.angularDamping == 1f && rb.useGravity && !rb.isKinematic
             && rb.constraints == RigidbodyConstraints.None && rb.interpolation == RigidbodyInterpolation.Interpolate, "Rigid body settings mismatch");
         Keys(); yield return .55f;

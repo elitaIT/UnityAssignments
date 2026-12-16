@@ -17,7 +17,7 @@ namespace UnityAssignments.Plane
         public float AngleOfAttack { get; private set; }
         public bool Stalled { get; private set; }
 
-        public void Simulate(Rigidbody body, Vector3 wind, float deflection, float density)
+        public Vector3 Simulate(Rigidbody body, Vector3 wind, float deflection, float density, bool useLessonCoefficients = false)
         {
             Vector3 position = transform.position;
             Vector3 airspeed = body.GetPointVelocity(position) - wind;
@@ -27,24 +27,43 @@ namespace UnityAssignments.Plane
             {
                 AngleOfAttack = 0f;
                 Stalled = false;
-                return;
+                return Vector3.zero;
             }
 
             float forward = Vector3.Dot(chordFlow, transform.forward);
             float normal = Vector3.Dot(chordFlow, transform.up);
-            AngleOfAttack = Mathf.Atan2(-normal, forward) * Mathf.Rad2Deg + incidence + deflection;
+            float angle = useLessonCoefficients
+                ? AeroMath.AngleOfAttack(new Vector3(0f, normal, forward))
+                : Mathf.Atan2(-normal, forward);
+            AngleOfAttack = angle * Mathf.Rad2Deg + incidence + deflection;
             float relativeAlpha = Mathf.DeltaAngle(zeroLiftAngle, AngleOfAttack);
             Stalled = Mathf.Abs(relativeAlpha) > stallAngle;
-            Coefficients(relativeAlpha, out float cl, out float cd);
+            float cl, cd;
+            if (useLessonCoefficients)
+            {
+                float alpha = relativeAlpha * Mathf.Deg2Rad;
+                cl = AeroMath.LiftCoefficient(alpha, liftSlope, stallAngle * Mathf.Deg2Rad, out float depth);
+                cd = AeroMath.DragCoefficient(profileDrag, inducedDrag, cl, alpha, depth);
+            }
+            else
+            {
+                Coefficients(relativeAlpha, out cl, out cd);
+            }
 
             Vector3 aerodynamicUp = Vector3.Cross(chordFlow.normalized, span).normalized;
-            float pressureArea = .5f * density * chordFlow.sqrMagnitude * area;
+            float pressureArea = useLessonCoefficients
+                ? AeroMath.DynamicPressure(chordFlow.magnitude) * (density / AeroMath.AirDensity) * area
+                : .5f * density * chordFlow.sqrMagnitude * area;
+            float dragMagnitude = useLessonCoefficients
+                ? cd * AeroMath.DynamicPressure(airspeed.magnitude) * (density / AeroMath.AirDensity) * area
+                : cd * .5f * density * airspeed.sqrMagnitude * area;
             Vector3 lift = aerodynamicUp * (cl * pressureArea);
-            Vector3 drag = -airspeed.normalized * (cd * .5f * density * airspeed.sqrMagnitude * area);
+            Vector3 drag = -airspeed.normalized * dragMagnitude;
             body.AddForceAtPosition(lift + drag, position, ForceMode.Force);
 
             if (controlVisual)
                 controlVisual.localRotation = Quaternion.Euler(deflection, 0f, 0f);
+            return lift + drag;
         }
 
         public void Coefficients(float effectiveDegrees, out float cl, out float cd)

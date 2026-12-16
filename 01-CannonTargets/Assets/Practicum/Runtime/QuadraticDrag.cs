@@ -15,6 +15,7 @@ public sealed class QuadraticDrag : MonoBehaviour
     Rigidbody body;
     Vector3 wind;
     bool flying;
+    bool airResistance;
 
     void Awake() { body=GetComponent<Rigidbody>(); }
 
@@ -39,9 +40,10 @@ public sealed class QuadraticDrag : MonoBehaviour
             ~(1<<ProjectileLayer),QueryTriggerInteraction.Ignore);
     }
 
-    public void Launch(Vector3 velocity,Vector3 windVelocity)
+    public void Launch(Vector3 velocity,Vector3 windVelocity,bool withAirResistance=true)
     {
         wind=windVelocity;
+        airResistance=withAirResistance;
         Physics.IgnoreLayerCollision(ProjectileLayer,ProjectileLayer,true);
         body.linearDamping=0;
         body.useGravity=true;
@@ -53,7 +55,7 @@ public sealed class QuadraticDrag : MonoBehaviour
 
     void FixedUpdate()
     {
-        if(flying) body.AddForce(DragAcceleration(body.linearVelocity,mass,radius,wind),ForceMode.Acceleration);
+        if(flying && airResistance) body.AddForce(DragAcceleration(body.linearVelocity,mass,radius,wind),ForceMode.Acceleration);
     }
 
     void OnCollisionEnter(Collision collision)

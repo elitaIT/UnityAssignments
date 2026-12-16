@@ -8,5 +8,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/01-CannonTargets.unity
     guid: eba7fee72924fda42b4cd3a045225238
+  - enabled: 1
+    path: Assets/Scenes/02-Ballistics.unity
+    guid: 64317b71c87a71441b862137a3c9c0c6
+  - enabled: 1
+    path: Assets/Scenes/Rotations.unity
+    guid: 4491ba347dc885d46bac792ebeddd14b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

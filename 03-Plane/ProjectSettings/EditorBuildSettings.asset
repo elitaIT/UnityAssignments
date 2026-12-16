@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Kukuruznik.unity
     guid: 78e52fda866b80047bf573d55ce57406
+  - enabled: 1
+    path: Assets/Scenes/PlaneGlideLesson.unity
+    guid: 41658698846f4d96ac77799de229097c
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

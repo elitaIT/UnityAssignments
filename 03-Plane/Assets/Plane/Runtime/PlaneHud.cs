@@ -49,7 +49,7 @@ namespace UnityAssignments.Plane
             GUI.color = new Color(.028f, .065f, .102f, .94f);
             GUI.DrawTexture(new Rect(15f, 15f, w, 221f), Texture2D.whiteTexture);
             GUI.color = Color.white;
-            GUI.Label(new Rect(29, 22, w - 24, 31), "03 / KUKURUZNIK", title);
+            GUI.Label(new Rect(29, 22, w - 24, 31), plane.IsGlideLesson ? $"GLIDE LESSON / {plane.GlideElapsed:0.0}s" : "03 / KUKURUZNIK", title);
             Vector3 v = plane.Body.linearVelocity;
             Vector3 e = plane.Body.rotation.eulerAngles;
             GUI.Label(new Rect(29, 57, w - 22, 23), $"Speed {v.magnitude:0.0} m/s  /  {v.magnitude * 3.6f:0} km/h   ·   AoA {plane.AngleOfAttack:+0.0;-0.0;0.0}°", row);
@@ -58,7 +58,10 @@ namespace UnityAssignments.Plane
             GUI.Label(new Rect(29, 126, w - 22, 24), $"Load {plane.LoadFactor:+0.00;-0.00;0.00} g   ·   Altitude {plane.Body.position.y:0.0} m", row);
             if (plane.Stalled && plane.Body.position.y > 4f)
                 GUI.Label(new Rect(29, 151, w - 22, 32), "STALL  /  LOWER NOSE + POWER", alert);
-            GUI.Label(new Rect(29, 183, w - 22, 51), "W / S pitch down / up   ·   A / D bank   ·   Q / E yaw\nShift / Ctrl throttle   ·   C camera   ·   R reset", notes);
+            string hints = plane.IsGlideLesson
+                ? "No pilot input or thrust · Start: 45 m/s at 300 m\nWatch altitude, speed, bank and pitch · C camera · R reset"
+                : "W / S pitch down / up   ·   A / D bank   ·   Q / E yaw\nShift / Ctrl throttle   ·   C camera   ·   R reset";
+            GUI.Label(new Rect(29, 183, w - 22, 51), hints, notes);
         }
     }
 }

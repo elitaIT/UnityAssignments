@@ -5,6 +5,7 @@ public sealed class TrajectoryRenderer : MonoBehaviour
 {
     readonly Vector3[] positions=new Vector3[401];
     public Vector3 Wind { get; set; }
+    public bool AirResistance { get; set; } = true;
     LineRenderer line;
 
     void Awake() { line=GetComponent<LineRenderer>(); }
@@ -17,7 +18,7 @@ public sealed class TrajectoryRenderer : MonoBehaviour
         Physics.SyncTransforms();
         for(int i=1;i<positions.Length;++i)
         {
-            velocity+=(Physics.gravity+QuadraticDrag.DragAcceleration(velocity,mass,radius,Wind))*dt;
+            velocity+=(Physics.gravity+(AirResistance ? QuadraticDrag.DragAcceleration(velocity,mass,radius,Wind) : Vector3.zero))*dt;
             var step=velocity*dt;
             var next=position+step;
             if(QuadraticDrag.Trace(position,next,radius,out var hit))

@@ -49,7 +49,10 @@ public static class PlaneSceneBuilder
         RenderSettings.fogDensity = .0010f;
         EditorSceneManager.MarkSceneDirty(scene);
         if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new InvalidOperationException("Scene save failed");
-        EditorBuildSettings.scenes = new [] {new EditorBuildSettingsScene(ScenePath, true)};
+        const string lessonPath = "Assets/Scenes/PlaneGlideLesson.unity";
+        EditorBuildSettings.scenes = AssetDatabase.LoadAssetAtPath<SceneAsset>(lessonPath)
+            ? new [] {new EditorBuildSettingsScene(ScenePath, true), new EditorBuildSettingsScene(lessonPath, true)}
+            : new [] {new EditorBuildSettingsScene(ScenePath, true)};
         AssetDatabase.SaveAssets();
         Debug.Log("PLANE_BUILD_OK");
     }
