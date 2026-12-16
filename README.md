@@ -1,12 +1,10 @@
 # Assignment 02 - Drone Gate Course
 
-Open this folder as its own project in Unity 6000.3.24f1. Open Assets/Scenes/DroneGateCourse.unity and press Play.
+Откройте эту папку как отдельный проект в Unity **6000.3.24f1**. Затем откройте сцену `Assets/Scenes/DroneGateCourse.unity` и нажмите **Play**.
 
-W/S pitch; A/D roll; Q/E yaw; Space/Left Ctrl thrust; Tab auto-level; R reset. Fly forward through the yellow gates in order.
+**W/S** — тангаж; **A/D** — крен; **Q/E** — рыскание; **пробел / левый Ctrl** — увеличить или уменьшить тягу; **Tab** — переключить автовыравнивание; **R** — сброс. Пролетайте ворота по порядку: жёлтым подсвечиваются следующие ворота.
 
-Original course brief: https://buildin.ai/share/1216901e-1cfb-4e29-95b9-1dd8fe6e2bc5
-
-Play Mode smoke: Unity -batchmode -nographics -projectPath <this project> -executeMethod DroneSmoke.Run -logFile <log>
+Быстрая проверка в режиме игры: `Unity -batchmode -nographics -projectPath "<папка проекта>" -executeMethod DroneSmoke.Run -logFile "<файл журнала>"`.
 
 ## Учебные сцены
 
