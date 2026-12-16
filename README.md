@@ -12,7 +12,9 @@
 
 ## Сцены и отдельные ветки
 
-### 1. Пушка и мишени ([practice-01](https://github.com/elitaIT/UnityAssignments/tree/practice-01))
+### Практическая 1
+
+Пушка и мишени ([practice-01](https://github.com/elitaIT/UnityAssignments/tree/practice-01))
 
 - Scenes/01-CannonTargets
 - Scenes/02-Ballistics
@@ -20,7 +22,9 @@
 
 Папка: Assets/Practices/01-CannonTargets
 
-### 2. Трасса дрона ([practice-02](https://github.com/elitaIT/UnityAssignments/tree/practice-02))
+### Практическая 2
+
+Трасса дрона ([practice-02](https://github.com/elitaIT/UnityAssignments/tree/practice-02))
 
 - Scenes/DroneAutoLevel
 - Scenes/DroneGateCourse
@@ -28,14 +32,18 @@
 
 Папка: Assets/Practices/02-DroneGateCourse
 
-### 3. Самолёт ([practice-03](https://github.com/elitaIT/UnityAssignments/tree/practice-03))
+### Практическая 3
+
+Самолёт ([practice-03](https://github.com/elitaIT/UnityAssignments/tree/practice-03))
 
 - Scenes/Kukuruznik
 - Scenes/PlaneGlideLesson
 
 Папка: Assets/Practices/03-Plane
 
-### 4. Картинг ([practice-04](https://github.com/elitaIT/UnityAssignments/tree/practice-04))
+### Практическая 4
+
+Картинг ([practice-04](https://github.com/elitaIT/UnityAssignments/tree/practice-04))
 
 - KartLab
 - KartSuspensionLesson
