@@ -1,6 +1,0 @@
-Kukuruznik visual refresh: all imported assets CC0 1.0.
-Antonov An-2, civilian Aeroflot livery: Mehozavr, OpenGameArt. https://opengameart.org/content/an-2-airplane-lowpoly
-Ground color and normal: ambientCG Grass001 and Asphalt001. https://ambientcg.com/view?id=Grass001 ; https://ambientcg.com/view?id=Asphalt001
-Hangar and windsock: kernelCAD. https://kernelcad.com/catalog/airfield/aircraft-hangar/ ; https://kernelcad.com/catalog/airfield/windsock-mast/
-Hangar and windsock were converted from GLB into OBJ with their vertex palette represented as materials. Gameplay geometry is unmodified.
-Pine tree: Kenney Nature Kit 2.1, CC0. https://kenney.nl/assets/nature-kit
