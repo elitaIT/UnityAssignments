@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Practices/01-CannonTargets/Scenes/01-CannonTargets.unity
+    guid: eba7fee72924fda42b4cd3a045225238
+  - enabled: 1
+    path: Assets/Practices/01-CannonTargets/Scenes/02-Ballistics.unity
+    guid: 64317b71c87a71441b862137a3c9c0c6
+  - enabled: 1
+    path: Assets/Practices/01-CannonTargets/Scenes/Rotations.unity
+    guid: 4491ba347dc885d46bac792ebeddd14b
+  - enabled: 1
+    path: Assets/Practices/02-DroneGateCourse/Scenes/DroneAutoLevel.unity
+    guid: ddae95320c37db742919fe9e475b4f64
+  - enabled: 1
+    path: Assets/Practices/02-DroneGateCourse/Scenes/DroneGateCourse.unity
+    guid: 5579f2ca089265b4c8cf4d5b2b188f49
+  - enabled: 1
+    path: Assets/Practices/02-DroneGateCourse/Scenes/DroneManual.unity
+    guid: 725e091b131dcb24b9409daf7ed44e4c
+  - enabled: 1
+    path: Assets/Practices/03-Plane/Scenes/Kukuruznik.unity
+    guid: 78e52fda866b80047bf573d55ce57406
+  - enabled: 1
+    path: Assets/Practices/03-Plane/Scenes/PlaneGlideLesson.unity
+    guid: 41658698846f4d96ac77799de229097c
+  - enabled: 1
+    path: Assets/Practices/04-Kart/KartLab.unity
+    guid: 7cb4197ff8176f2498f874613b6c4b7b
+  - enabled: 1
+    path: Assets/Practices/04-Kart/KartSuspensionLesson.unity
+    guid: e0a93e08878c4d2ab30f7cc33a5c422c
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
