@@ -1,14 +1,12 @@
 # Assignment 01 - Cannon Targets
 
-Open this folder as its own project in Unity 6000.3.24f1. Open Assets/Scenes/01-CannonTargets.unity and press Play.
+Откройте эту папку как отдельный проект в Unity **6000.3.24f1**. Затем откройте сцену `Assets/Scenes/01-CannonTargets.unity` и нажмите **Play**.
 
-WASD move; Q/E turn; Space shoot; arrows tilt; +/- speed. The HUD shows the randomized next projectile.
+**WASD** — движение; **Q/E** — поворот; **пробел** — выстрел; **стрелки** — наклон ствола; **+/−** — изменение начальной скорости. На экране отображаются случайно выбранные параметры следующего снаряда.
 
-Original course brief: https://buildin.ai/share/e7dce1b5-1284-404a-b5ca-c8f124e2c2d2
-
-Play Mode smoke: Unity -batchmode -nographics -projectPath <this project> -executeMethod PracticumSmoke.Run -logFile <log>
+Быстрая проверка в режиме игры: `Unity -batchmode -nographics -projectPath "<папка проекта>" -executeMethod PracticumSmoke.Run -logFile "<файл журнала>"`.
 
 ## Учебные сцены
 
-- `Assets/Scenes/02-Ballistics.unity`: Space запускает, ползунки отдельно меняют массу и радиус. Переключатель воздуха сравнивает вакуум и сопротивление; выбранный режим применяется и к линии, и к следующему шару.
+- `Assets/Scenes/02-Ballistics.unity`: пробел запускает снаряд, ползунки отдельно меняют массу и радиус. Переключатель воздуха сравнивает вакуум и сопротивление; выбранный режим применяется и к линии, и к следующему шару.
 - `Assets/Scenes/Rotations.unity`: клавиши 1/2 меняют опыт (0°/90°), Q/E и Z/C показывают зависимость осей.
