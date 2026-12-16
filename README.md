@@ -1,4 +1,4 @@
-# Assignment 02 - Drone Gate Course
+# Практическая 2
 
 Откройте эту папку как отдельный проект в Unity **6000.3.24f1**. Затем откройте сцену `Assets/Scenes/DroneGateCourse.unity` и нажмите **Play**.
 
