@@ -1,4 +1,4 @@
-# Assignment 01 - Cannon Targets
+# Практическая 1
 
 Откройте эту папку как отдельный проект в Unity **6000.3.24f1**. Затем откройте сцену `Assets/Scenes/01-CannonTargets.unity` и нажмите **Play**.
 
