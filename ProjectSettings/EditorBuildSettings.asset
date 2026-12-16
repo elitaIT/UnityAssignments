@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/StartRoom/00-PracticeRoom.unity
+    guid: 9886b5f0b22ddbc4fb66c60efabbbfcf
+  - enabled: 1
     path: Assets/Practices/01-CannonTargets/Scenes/01-CannonTargets.unity
     guid: eba7fee72924fda42b4cd3a045225238
   - enabled: 1
